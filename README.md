@@ -19,6 +19,3 @@ Download the "Electric Vehicle Specifications Dataset 2025" from Kaggle, save it
 pip install -r requirements.txt
 python ev_regression.py
 ```
-
-## My role
-I chose the model forms with a teammate and worked on the method and code with AI assistance.
