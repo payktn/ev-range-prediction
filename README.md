@@ -2,7 +2,7 @@
 
 How far can an electric car drive? This project estimates it from the car's specifications, using regression written from the basic formulas.
 
-**Python · NumPy · pandas · Matplotlib** | University team project, team of 4, 2026
+**Python · NumPy · pandas · Matplotlib** | Team project, team of 4, 2026
 
 ![Range against battery capacity with four fitted curves](images/range-vs-battery.png)
 
