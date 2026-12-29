@@ -5,14 +5,14 @@ Predictor x1        : battery_capacity_kWh  (usable battery capacity, kWh)
 Predictor x2        : top_speed_kmh         (top speed, km/h)
 
 Models (curve fitting by regression):
-  1. Linear       f(x) = a0 + a1 x                    (Section 2)
-  2. Quadratic    f(x) = a0 + a1 x + a2 x^2           (Section 3)
-  3. Exponential  f(x) = b e^(m x)   via  ln y = ln b + m x        (Section 6.2)
-  4. Power        f(x) = b x^m       via  ln y = ln b + m ln x     (Section 6.1)
+  1. Linear       f(x) = a0 + a1 x
+  2. Quadratic    f(x) = a0 + a1 x + a2 x^2
+  3. Exponential  f(x) = b e^(m x)   via  ln y = ln b + m x
+  4. Power        f(x) = b x^m       via  ln y = ln b + m ln x
 
 Every model is solved from the normal equations  S a = rhs,
-where S and rhs are built from the sums  Sx, Sxx, Sxy, ...  exactly as in the note.
-Goodness of fit (Section 4):  SSres, SStot, R^2 = 1 - SSres/SStot, plus RMSE.
+where S and rhs are built from the sums  Sx, Sxx, Sxy, ... .
+Goodness of fit:  SSres, SStot, R^2 = 1 - SSres/SStot, plus RMSE.
 """
 
 import sys
@@ -30,7 +30,7 @@ X_LABELS = {"battery_capacity_kWh": "Battery capacity (kWh)",
 
 
 # ---------------------------------------------------------------------------
-# 1) Normal equations built from sums (lecture note, Sections 2-3)
+# 1) Normal equations built from sums 
 # ---------------------------------------------------------------------------
 def poly_normal_equations(X, Y, m):
     """Build the (m+1)x(m+1) system  S a = rhs  for a polynomial of degree m.
@@ -67,20 +67,20 @@ def quadratic_ls(X, Y):
 
 def exponential_ls(x, y):
     """f(x) = b e^(m x).  Set Y = ln y, X = x, fit Y = a0 + a1 X,
-       then b = e^a0, m = a1   (Section 6.2)."""
+       then b = e^a0, m = a1  ."""
     a0, a1, S, rhs = linear_ls(x, np.log(y))
     return np.exp(a0), a1, S, rhs
 
 
 def power_ls(x, y):
     """f(x) = b x^m.  Set Y = ln y, X = ln x, fit Y = a0 + a1 X,
-       then b = e^a0, m = a1   (Section 6.1)."""
+       then b = e^a0, m = a1  ."""
     a0, a1, S, rhs = linear_ls(np.log(x), np.log(y))
     return np.exp(a0), a1, S, rhs
 
 
 # ---------------------------------------------------------------------------
-# 2) Goodness of fit (Section 4)
+# 2) Goodness of fit
 # ---------------------------------------------------------------------------
 def goodness_of_fit(y, y_hat):
     ss_res = np.sum((y - y_hat) ** 2)          # SSres = E
